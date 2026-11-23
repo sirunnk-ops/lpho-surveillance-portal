@@ -598,7 +598,7 @@ footer{text-align:center;padding:18px;font-size:12px;color:var(--dim);border-top
       
       <div style="font-size:12px;color:rgba(255,255,255,0.78);margin-top:4px;line-height:1.4">
         <div>📅 ปี 2569 · W1–W47</div>
-        <div style="margin-top:3px"><span style="background:rgba(255,255,255,0.15);padding:1px 6px;border-radius:4px;font-size:10px">🆕 v22 · W40 Updated</span></div>
+        <div style="margin-top:3px"><span style="background:rgba(255,255,255,0.15);padding:1px 6px;border-radius:4px;font-size:10px">🆕 v22 · W47 Updated</span></div>
       </div>
 
       <div class="sidebar-clock" style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);padding:8px;border-radius:10px;text-align:center;margin-top:6px">
@@ -681,7 +681,7 @@ footer{text-align:center;padding:18px;font-size:12px;color:var(--dim);border-top
           📑 รายงานสถานการณ์ทางระบาดวิทยาสำหรับผู้บริหาร (Executive Epidemiological Brief)
         </div>
         <div style="font-size:13.5px; color:rgba(255,255,255,.85); font-family:Sarabun,sans-serif; line-height:1.5;">
-          ระบบเฝ้าระวังโรคติดต่อตาม พรบ.โรคติดต่อ พ.ศ. 2558 · สัปดาห์ระบาดวิทยาที่ 1–39 (ข้อมูล ณ 26 กันยายน 2569) · ประชากรกลางปี 397,819 คน
+          ระบบเฝ้าระวังโรคติดต่อตาม พรบ.โรคติดต่อ พ.ศ. 2558 · สัปดาห์ระบาดวิทยาที่ 1–47 (ข้อมูล ณ 23 พฤศจิกายน 2569) · ประชากรกลางปี 397,819 คน
         </div>
       </div>
       
@@ -1013,7 +1013,7 @@ footer{text-align:center;padding:18px;font-size:12px;color:var(--dim);border-top
   <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px" id="kpi-alert-dis"></div>
 
   <div style="text-align:center;padding:12px;color:#94a3b8;font-size:11px;font-family:Sarabun,sans-serif">
-    ข้อมูล: ระบบเฝ้าระวังโรค 506 · สสจ.ลำพูน · อัปเดต W46 (8–14 พ.ย. 2569)
+    ข้อมูล: ระบบเฝ้าระวังโรค 506 · สสจ.ลำพูน · อัปเดต W47 (15–21 พ.ย. 2569)
   </div>
 </div>
 <!-- ═══ END VIEW: ผลงานตัวชี้วัด ═══ -->
@@ -1332,6 +1332,13 @@ footer{text-align:center;padding:18px;font-size:12px;color:var(--dim);border-top
           <option value="38">W38 (13–19 ก.ย.)</option>
           <option value="39">W39 (20–26 ก.ย.)</option>
           <option value="40">W40 (27 ก.ย.–3 ต.ค.)</option>
+          <option value="41">W41 (04–10 ต.ค.)</option>
+          <option value="42">W42 (11–17 ต.ค.)</option>
+          <option value="43">W43 (18–24 ต.ค.)</option>
+          <option value="44">W44 (25–31 ต.ค.)</option>
+          <option value="45">W45 (01–07 พ.ย.)</option>
+          <option value="46">W46 (08–14 พ.ย.)</option>
+          <option value="47">W47 (15–21 พ.ย.)</option>
         </select>
       </div>
 
@@ -1383,7 +1390,7 @@ footer{text-align:center;padding:18px;font-size:12px;color:var(--dim);border-top
           <option value="42">W42 (11–17 ต.ค.)</option>
           <option value="43">W43 (18–24 ต.ค.)</option>
           <option value="44">W44 (25–31 ต.ค.)</option>
-          <option value="45">W47 (01–07 พ.ย.)</option>
+          <option value="45">W45 (01–07 พ.ย.)</option>
           <option value="46">W46 (08–14 พ.ย.)</option>
           <option value="47" selected>W47 (15–21 พ.ย.)</option>
         </select>
@@ -1416,7 +1423,7 @@ footer{text-align:center;padding:18px;font-size:12px;color:var(--dim);border-top
     <div class="panel">
       <div class="sh">
         <div class="st">📊 เปรียบเทียบ 2568 vs 2569 · W1–W47</div>
-        <div style="font-size:11px;color:var(--dim)">จำนวนผู้ป่วย W1–W47 เดียวกัน · ข้อมูล 2568: 35,651 ราย · 2569: 4,749 ราย</div>
+        <div style="font-size:11px;color:var(--dim)">จำนวนผู้ป่วย W1–W47 เดียวกัน · ข้อมูล 2568: 26,259 ราย · 2569: 18,237 ราย</div>
       </div>
       <div id="yoy-content"></div>
     </div>
@@ -2836,8 +2843,8 @@ function renderSelectedGroupDeepDive() {
           <div style="font-size:11px; color:#94a3b8;">ตลอด 47 สัปดาห์</div>
         </div>
         <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:10px 14px;">
-          <div style="font-size:11px; color:#64748b;">สัปดาห์ที่ 47</div>
-          <div style="font-size:18px; font-weight:800; color:#334155; font-family:var(--mono);">${FN(g.w47)} ราย</div>
+          <div style="font-size:11px; color:#64748b;">สัปดาห์ที่ 46</div>
+          <div style="font-size:18px; font-weight:800; color:#334155; font-family:var(--mono);">${FN(g.w43)} ราย</div>
           <div style="font-size:11px; color:#94a3b8;">สัปดาห์ก่อนหน้า</div>
         </div>
         <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:10px 14px;">
@@ -3233,8 +3240,8 @@ function rNatAmp(){
 
 // ═══ รายอำเภอ — DATA + MAP ═══
 const AMP_STATS=[{"amp": "เมืองลำพูน", "pop": 137853, "cases": 5432, "deaths": 2, "rate": 3940.4, "thai": 5432, "foreign": 0, "no_status": 0, "top5": [{"d": "โควิด 19 (COVID-19)", "c": 1292}, {"d": "ไข้หวัดใหญ่ (Influenza)", "c": 1068}, {"d": "ปอดอักเสบ (Pneumonia)", "c": 543}, {"d": "อุจจาระร่วงเฉียบพลัน (Diarrhea)", "c": 326}, {"d": "อาหารเป็นพิษ (Food Poisoning)", "c": 150}], "weekly": [43, 185, 133, 128, 121, 98, 89, 77, 63, 103, 78, 66, 73, 78, 51, 59, 87, 49, 58, 26, 49, 77, 34, 48, 55, 52, 71, 72, 110, 122, 94, 137, 204, 281, 314, 297, 235, 182, 156, 182, 214, 130, 132, 96, 127, 137, 159], "lat": 18.5745, "lng": 99.0087}, {"amp": "แม่ทา", "pop": 35806, "cases": 3499, "deaths": 0, "rate": 9772.1, "thai": 3499, "foreign": 0, "no_status": 0, "top5": [{"d": "อุจจาระร่วงเฉียบพลัน (Diarrhea)", "c": 754}, {"d": "สัมผัสสัตว์สงสัยโรคพิษสุนัขบ้า (Rabies exposure)", "c": 664}, {"d": "ปอดอักเสบ (Pneumonia)", "c": 272}, {"d": "ไข้หวัดใหญ่ (Influenza)", "c": 242}, {"d": "อาหารเป็นพิษ (Food Poisoning)", "c": 217}], "weekly": [4, 92, 109, 95, 90, 79, 90, 88, 77, 62, 76, 77, 90, 86, 93, 61, 93, 75, 51, 57, 73, 74, 61, 49, 65, 74, 66, 80, 62, 49, 51, 65, 68, 111, 68, 91, 61, 110, 32, 87, 99, 67, 77, 92, 83, 47, 92], "lat": 18.4989, "lng": 99.2156}, {"amp": "ป่าซาง", "pop": 52431, "cases": 2211, "deaths": 0, "rate": 4217.0, "thai": 2211, "foreign": 0, "no_status": 0, "top5": [{"d": "อุจจาระร่วงเฉียบพลัน (Diarrhea)", "c": 710}, {"d": "ไข้หวัดใหญ่ (Influenza)", "c": 299}, {"d": "โควิด 19 (COVID-19)", "c": 243}, {"d": "ไข้ไม่ทราบสาเหตุ (PUO)", "c": 198}, {"d": "ปอดอักเสบ (Pneumonia)", "c": 153}], "weekly": [11, 108, 47, 71, 56, 66, 70, 51, 52, 57, 40, 30, 90, 40, 48, 55, 63, 33, 47, 44, 35, 31, 24, 35, 50, 45, 63, 35, 41, 14, 15, 28, 40, 58, 79, 66, 64, 67, 39, 48, 51, 37, 29, 35, 41, 41, 21], "lat": 18.5267, "lng": 98.9392}, {"amp": "ลี้", "pop": 64037, "cases": 1647, "deaths": 1, "rate": 2572.0, "thai": 1647, "foreign": 0, "no_status": 0, "top5": [{"d": "อุจจาระร่วงเฉียบพลัน (Diarrhea)", "c": 413}, {"d": "ไข้หวัดใหญ่ (Influenza)", "c": 178}, {"d": "โควิด 19 (COVID-19)", "c": 126}, {"d": "ไวรัสตับอักเสบบี เรื้อรัง (Chronic Hep B)", "c": 105}, {"d": "ปอดอักเสบ (Pneumonia)", "c": 100}], "weekly": [1, 28, 31, 33, 47, 65, 76, 82, 44, 16, 43, 28, 67, 22, 30, 18, 40, 47, 30, 27, 15, 13, 31, 6, 10, 8, 13, 11, 21, 12, 14, 18, 25, 26, 47, 43, 42, 40, 49, 70, 70, 64, 64, 42, 31, 32, 55], "lat": 17.989, "lng": 99.042}, {"amp": "บ้านโฮ่ง", "pop": 40194, "cases": 1369, "deaths": 0, "rate": 3406.0, "thai": 1369, "foreign": 0, "no_status": 0, "top5": [{"d": "อุจจาระร่วงเฉียบพลัน (Diarrhea)", "c": 430}, {"d": "ไข้หวัดใหญ่ (Influenza)", "c": 264}, {"d": "อาหารเป็นพิษ (Food Poisoning)", "c": 112}, {"d": "โควิด 19 (COVID-19)", "c": 101}, {"d": "ปอดอักเสบ (Pneumonia)", "c": 62}], "weekly": [1, 63, 37, 29, 42, 48, 35, 37, 32, 28, 30, 35, 32, 37, 27, 29, 26, 30, 26, 16, 20, 31, 16, 25, 21, 20, 23, 15, 11, 18, 3, 38, 32, 34, 40, 37, 38, 39, 33, 40, 44, 26, 24, 32, 24, 22, 23], "lat": 18.3123, "lng": 98.8123}, {"amp": "ทุ่งหัวช้าง", "pop": 18947, "cases": 731, "deaths": 0, "rate": 3858.1, "thai": 731, "foreign": 0, "no_status": 0, "top5": [{"d": "ปอดอักเสบ (Pneumonia)", "c": 284}, {"d": "ไข้หวัดใหญ่ (Influenza)", "c": 94}, {"d": "อุจจาระร่วงเฉียบพลัน (Diarrhea)", "c": 62}, {"d": "โควิด 19 (COVID-19)", "c": 40}, {"d": "โรคมือ เท้า ปาก (HFMD)", "c": 39}], "weekly": [2, 24, 15, 32, 18, 11, 11, 16, 18, 14, 17, 18, 20, 15, 6, 16, 11, 4, 9, 16, 14, 18, 10, 11, 19, 30, 14, 13, 14, 17, 15, 21, 15, 21, 24, 28, 6, 12, 27, 26, 9, 16, 13, 15, 7, 11, 12], "lat": 18.0123, "lng": 99.321}, {"amp": "เวียงหนองล่อง", "pop": 18342, "cases": 586, "deaths": 0, "rate": 3194.9, "thai": 586, "foreign": 0, "no_status": 0, "top5": [{"d": "อุจจาระร่วงเฉียบพลัน (Diarrhea)", "c": 184}, {"d": "ไข้หวัดใหญ่ (Influenza)", "c": 109}, {"d": "ปอดอักเสบ (Pneumonia)", "c": 34}, {"d": "อีสุกอีใส (Chickenpox)", "c": 31}, {"d": "โรคมือ เท้า ปาก (HFMD)", "c": 26}], "weekly": [1, 23, 25, 29, 14, 22, 21, 20, 15, 18, 4, 8, 13, 12, 6, 11, 15, 13, 1, 6, 7, 5, 10, 7, 19, 11, 7, 12, 9, 11, 4, 6, 11, 15, 6, 20, 4, 20, 19, 12, 16, 3, 9, 12, 3, 25, 26], "lat": 18.4234, "lng": 98.7654}, {"amp": "บ้านธิ", "pop": 17857, "cases": 586, "deaths": 0, "rate": 3281.6, "thai": 586, "foreign": 0, "no_status": 0, "top5": [{"d": "ไข้หวัดใหญ่ (Influenza)", "c": 106}, {"d": "ปอดอักเสบ (Pneumonia)", "c": 72}, {"d": "โควิด 19 (COVID-19)", "c": 69}, {"d": "อีสุกอีใส (Chickenpox)", "c": 41}, {"d": "โรคมือ เท้า ปาก (HFMD)", "c": 39}], "weekly": [4, 18, 5, 14, 6, 56, 10, 3, 25, 1, 4, 26, 8, 17, 3, 19, 7, 2, 5, 2, 15, 1, 2, 2, 12, 1, 10, 7, 4, 4, 3, 2, 12, 64, 12, 24, 16, 23, 16, 23, 15, 3, 19, 15, 10, 9, 27], "lat": 18.6634, "lng": 99.0956}];
-const AMP_EPI_DATA={"data": {"เมืองลำพูน": {"total": 867, "pop": 137853, "rate": 584.7, "weekly": [129, 113, 107, 108, 76, 76, 53, 45, 78, 21,61], "peak_w": 1, "peak_v": 129, "trend_pct": -56.9, "top_dis": [["ไข้หวัดใหญ่", 381], ["ปอดบวม", 164], ["อุจจาระร่วง", 87], ["อีสุกอีใส", 41]], "age_group": {"65+ปี": 138, "5-14ปี": 185, "25-44ปี": 160, "45-64ปี": 103, "15-24ปี": 67, "1-4ปี": 135, "<1ปี": 18}, "non_thai": 60, "deaths": 0, "avg_first4": 114.2, "avg_last4": 49.2, "ma3_last": 48.0, "share_pct": 25.3}, "ป่าซาง": {"total": 563, "pop": 53755, "rate": 1000.8, "weekly": [71, 54, 63, 54, 62, 76, 51, 51, 36, 20,25], "peak_w": 6, "peak_v": 76, "trend_pct": -34.7, "top_dis": [["อุจจาระร่วง", 243], ["ไข้หวัดใหญ่", 141], ["ปอดบวม", 57], ["มือเท้าปาก", 24]], "age_group": {"<1ปี": 23, "45-64ปี": 66, "1-4ปี": 108, "5-14ปี": 124, "25-44ปี": 87, "15-24ปี": 35, "65+ปี": 95}, "non_thai": 58, "deaths": 0, "avg_first4": 60.5, "avg_last4": 39.5, "ma3_last": 35.7, "share_pct": 16.9}, "ลี้": {"total": 417, "pop": 64037, "rate": 618.4, "weekly": [21, 26, 26, 39, 71, 64, 70, 39, 20, 20,21], "peak_w": 5, "peak_v": 71, "trend_pct": 33.0, "top_dis": [["อุจจาระร่วง", 205], ["ไข้หวัดใหญ่", 120], ["ปอดบวม", 33], ["อีสุกอีใส", 5]], "age_group": {"45-64ปี": 45, "65+ปี": 56, "5-14ปี": 87, "1-4ปี": 110, "<1ปี": 19, "25-44ปี": 56, "15-24ปี": 23}, "non_thai": 3, "deaths": 0, "avg_first4": 28.0, "avg_last4": 37.2, "ma3_last": 26.3, "share_pct": 12.4}, "แม่ทา": {"total": 780, "pop": 35806, "rate": 1949.4, "weekly": [90, 96, 84, 68, 75, 84, 68, 74, 54, 5,82], "peak_w": 2, "peak_v": 96, "trend_pct": -40.5, "top_dis": [["อุจจาระร่วง", 271], ["ไข้หวัดใหญ่", 121], ["ปอดบวม", 78], ["มือเท้าปาก", 30]], "age_group": {"1-4ปี": 122, "45-64ปี": 125, "65+ปี": 130, "15-24ปี": 66, "5-14ปี": 135, "25-44ปี": 104, "<1ปี": 16}, "non_thai": 39, "deaths": 0, "avg_first4": 84.5, "avg_last4": 50.2, "ma3_last": 44.3, "share_pct": 21.9}, "บ้านโฮ่ง": {"total": 347, "pop": 40199, "rate": 796.0, "weekly": [44, 34, 28, 36, 37, 38, 38, 30, 23, 12,27], "peak_w": 1, "peak_v": 44, "trend_pct": -27.5, "top_dis": [["ไข้หวัดใหญ่", 167], ["อุจจาระร่วง", 102], ["ปอดบวม", 20], ["อีสุกอีใส", 8]], "age_group": {"15-24ปี": 53, "25-44ปี": 53, "5-14ปี": 84, "<1ปี": 7, "1-4ปี": 40, "65+ปี": 39, "45-64ปี": 44}, "non_thai": 14, "deaths": 0, "avg_first4": 35.5, "avg_last4": 25.8, "ma3_last": 21.7, "share_pct": 10.1}, "บ้านธิ": {"total": 142, "pop": 17857, "rate": 616.0, "weekly": [8, 14, 22, 16, 14, 12, 10, 14, 0, 0,32], "peak_w": 3, "peak_v": 22, "trend_pct": -60.0, "top_dis": [["ไข้หวัดใหญ่", 42], ["ปอดบวม", 21], ["อุจจาระร่วง", 14], ["อีสุกอีใส", 9]], "age_group": {"1-4ปี": 14, "45-64ปี": 23, "65+ปี": 25, "25-44ปี": 18, "5-14ปี": 23, "15-24ปี": 6, "<1ปี": 1}, "non_thai": 25, "deaths": 0, "avg_first4": 15.0, "avg_last4": 6.0, "ma3_last": 4.7, "share_pct": 3.5}, "ทุ่งหัวช้าง": {"total": 155, "pop": 18947, "rate": 754.7, "weekly": [16, 14, 28, 15, 10, 8, 14, 19, 15, 4,12], "peak_w": 3, "peak_v": 28, "trend_pct": -28.8, "top_dis": [["ปอดบวม", 92], ["ไข้หวัดใหญ่", 23], ["อุจจาระร่วง", 13], ["อีสุกอีใส", 8]], "age_group": {"15-24ปี": 13, "<1ปี": 6, "5-14ปี": 19, "45-64ปี": 26, "1-4ปี": 27, "65+ปี": 33, "25-44ปี": 19}, "non_thai": 3, "deaths": 0, "avg_first4": 18.2, "avg_last4": 13.0, "ma3_last": 12.7, "share_pct": 4.5}, "เวียงหนองล่อง": {"total": 180, "pop": 19365, "rate": 893.4, "weekly": [20, 25, 22, 21, 21, 16, 13, 19, 15, 1,7], "peak_w": 2, "peak_v": 25, "trend_pct": -45.5, "top_dis": [["ไข้หวัดใหญ่", 80], ["อุจจาระร่วง", 54], ["อีสุกอีใส", 22], ["มือเท้าปาก", 7]], "age_group": {"65+ปี": 24, "25-44ปี": 15, "5-14ปี": 72, "15-24ปี": 9, "45-64ปี": 20, "1-4ปี": 29, "<1ปี": 4}, "non_thai": 4, "deaths": 0, "avg_first4": 22.0, "avg_last4": 12.0, "ma3_last": 11.7, "share_pct": 5.4}}, "prov_total": 3485, "prov_rate_avg": 987.1};
-const PROV_RATE_AVG=901.7;
+const AMP_EPI_DATA={"data": {"เมืองลำพูน": {"total": 5432, "pop": 137853, "rate": 3940.4, "weekly": [43, 185, 133, 128, 121, 98, 89, 77, 63, 103, 78, 66, 73, 78, 51, 59, 87, 49, 58, 26, 49, 77, 34, 48, 55, 52, 71, 72, 110, 122, 94, 137, 204, 281, 314, 297, 235, 182, 156, 182, 214, 130, 132, 96, 127, 137, 159], "peak_w": 35, "peak_v": 314, "trend_pct": -21.1, "top_dis": [["ไข้หวัดใหญ่", 381], ["ปอดบวม", 164], ["อุจจาระร่วง", 87], ["อีสุกอีใส", 41]], "age_group": {"65+ปี": 138, "5-14ปี": 185, "25-44ปี": 160, "45-64ปี": 103, "15-24ปี": 67, "1-4ปี": 135, "<1ปี": 18}, "non_thai": 60, "deaths": 0, "avg_first4": 164.5, "avg_last4": 129.8, "ma3_last": 141.0, "share_pct": 33.8}, "ป่าซาง": {"total": 2211, "pop": 53755, "rate": 4217.0, "weekly": [11, 108, 47, 71, 56, 66, 70, 51, 52, 57, 40, 30, 90, 40, 48, 55, 63, 33, 47, 44, 35, 31, 24, 35, 50, 45, 63, 35, 41, 14, 15, 28, 40, 58, 79, 66, 64, 67, 39, 48, 51, 37, 29, 35, 41, 41, 21], "peak_w": 2, "peak_v": 108, "trend_pct": -16.3, "top_dis": [["อุจจาระร่วง", 243], ["ไข้หวัดใหญ่", 141], ["ปอดบวม", 57], ["มือเท้าปาก", 24]], "age_group": {"<1ปี": 23, "45-64ปี": 66, "1-4ปี": 108, "5-14ปี": 124, "25-44ปี": 87, "15-24ปี": 35, "65+ปี": 95}, "non_thai": 58, "deaths": 0, "avg_first4": 41.2, "avg_last4": 34.5, "ma3_last": 34.3, "share_pct": 13.8}, "ลี้": {"total": 1647, "pop": 64037, "rate": 2572.0, "weekly": [1, 28, 31, 33, 47, 65, 76, 82, 44, 16, 43, 28, 67, 22, 30, 18, 40, 47, 30, 27, 15, 13, 31, 6, 10, 8, 13, 11, 21, 12, 14, 18, 25, 26, 47, 43, 42, 40, 49, 70, 70, 64, 64, 42, 31, 32, 55], "peak_w": 8, "peak_v": 82, "trend_pct": -40.3, "top_dis": [["อุจจาระร่วง", 205], ["ไข้หวัดใหญ่", 120], ["ปอดบวม", 33], ["อีสุกอีใส", 5]], "age_group": {"45-64ปี": 45, "65+ปี": 56, "5-14ปี": 87, "1-4ปี": 110, "<1ปี": 19, "25-44ปี": 56, "15-24ปี": 23}, "non_thai": 3, "deaths": 0, "avg_first4": 67.0, "avg_last4": 40.0, "ma3_last": 39.3, "share_pct": 10.3}, "แม่ทา": {"total": 3499, "pop": 35806, "rate": 9772.1, "weekly": [4, 92, 109, 95, 90, 79, 90, 88, 77, 62, 76, 77, 90, 86, 93, 61, 93, 75, 51, 57, 73, 74, 61, 49, 65, 74, 66, 80, 62, 49, 51, 65, 68, 111, 68, 91, 61, 110, 32, 87, 99, 67, 77, 92, 83, 47, 92], "peak_w": 34, "peak_v": 111, "trend_pct": -4.8, "top_dis": [["อุจจาระร่วง", 271], ["ไข้หวัดใหญ่", 121], ["ปอดบวม", 78], ["มือเท้าปาก", 30]], "age_group": {"1-4ปี": 122, "45-64ปี": 125, "65+ปี": 130, "15-24ปี": 66, "5-14ปี": 135, "25-44ปี": 104, "<1ปี": 16}, "non_thai": 39, "deaths": 0, "avg_first4": 82.5, "avg_last4": 78.5, "ma3_last": 74.0, "share_pct": 21.8}, "บ้านโฮ่ง": {"total": 1369, "pop": 40199, "rate": 3406.0, "weekly": [1, 63, 37, 29, 42, 48, 35, 37, 32, 28, 30, 35, 32, 37, 27, 29, 26, 30, 26, 16, 20, 31, 16, 25, 21, 20, 23, 15, 11, 18, 3, 38, 32, 34, 40, 37, 38, 39, 33, 40, 44, 26, 24, 32, 24, 22, 23], "peak_w": 2, "peak_v": 63, "trend_pct": -24.8, "top_dis": [["ไข้หวัดใหญ่", 167], ["อุจจาระร่วง", 102], ["ปอดบวม", 20], ["อีสุกอีใส", 8]], "age_group": {"15-24ปี": 53, "25-44ปี": 53, "5-14ปี": 84, "<1ปี": 7, "1-4ปี": 40, "65+ปี": 39, "45-64ปี": 44}, "non_thai": 14, "deaths": 0, "avg_first4": 33.5, "avg_last4": 25.2, "ma3_last": 23.0, "share_pct": 8.5}, "บ้านธิ": {"total": 586, "pop": 17857, "rate": 3281.6, "weekly": [4, 18, 5, 14, 6, 56, 10, 3, 25, 1, 4, 26, 8, 17, 3, 19, 7, 2, 5, 2, 15, 1, 2, 2, 12, 1, 10, 7, 4, 4, 3, 2, 12, 64, 12, 24, 16, 23, 16, 23, 15, 3, 19, 15, 10, 9, 27], "peak_w": 34, "peak_v": 64, "trend_pct": 1.3, "top_dis": [["ไข้หวัดใหญ่", 42], ["ปอดบวม", 21], ["อุจจาระร่วง", 14], ["อีสุกอีใส", 9]], "age_group": {"1-4ปี": 14, "45-64ปี": 23, "65+ปี": 25, "25-44ปี": 18, "5-14ปี": 23, "15-24ปี": 6, "<1ปี": 1}, "non_thai": 25, "deaths": 0, "avg_first4": 15.0, "avg_last4": 15.2, "ma3_last": 15.3, "share_pct": 3.6}, "ทุ่งหัวช้าง": {"total": 731, "pop": 18947, "rate": 3858.1, "weekly": [2, 24, 15, 32, 18, 11, 11, 16, 18, 14, 17, 18, 20, 15, 6, 16, 11, 4, 9, 16, 14, 18, 10, 11, 19, 30, 14, 13, 14, 17, 15, 21, 15, 21, 24, 28, 6, 12, 27, 26, 9, 16, 13, 15, 7, 11, 12], "peak_w": 4, "peak_v": 32, "trend_pct": -30.0, "top_dis": [["ปอดบวม", 92], ["ไข้หวัดใหญ่", 23], ["อุจจาระร่วง", 13], ["อีสุกอีใส", 8]], "age_group": {"15-24ปี": 13, "<1ปี": 6, "5-14ปี": 19, "45-64ปี": 26, "1-4ปี": 27, "65+ปี": 33, "25-44ปี": 19}, "non_thai": 3, "deaths": 0, "avg_first4": 16.0, "avg_last4": 11.2, "ma3_last": 10.0, "share_pct": 4.6}, "เวียงหนองล่อง": {"total": 586, "pop": 19365, "rate": 3194.9, "weekly": [1, 23, 25, 29, 14, 22, 21, 20, 15, 18, 4, 8, 13, 12, 6, 11, 15, 13, 1, 6, 7, 5, 10, 7, 19, 11, 7, 12, 9, 11, 4, 6, 11, 15, 6, 20, 4, 20, 19, 12, 16, 3, 9, 12, 3, 25, 26], "peak_w": 4, "peak_v": 29, "trend_pct": 65.0, "top_dis": [["ไข้หวัดใหญ่", 80], ["อุจจาระร่วง", 54], ["อีสุกอีใส", 22], ["มือเท้าปาก", 7]], "age_group": {"65+ปี": 24, "25-44ปี": 15, "5-14ปี": 72, "15-24ปี": 9, "45-64ปี": 20, "1-4ปี": 29, "<1ปี": 4}, "non_thai": 4, "deaths": 0, "avg_first4": 10.0, "avg_last4": 16.5, "ma3_last": 18.0, "share_pct": 3.6}}, "prov_total": 18237, "prov_rate_avg": 4584.25};
+const PROV_RATE_AVG=4584.2;
 
 let ampCur='เมืองลำพูน', ampMap=null, ampMode='spot';
 let ampSpotLayer=null, ampHeatLayer=null;
@@ -3649,7 +3656,7 @@ function rFcAll(){
 
         <!-- W11 divider -->
         <line x1="${xDiv}" y1="${PAD_T}" x2="${xDiv}" y2="${H-PAD_B}" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,3"/>
-        <text x="${xDiv+4}" y="${PAD_T+14}" font-size="9" fill="#94a3b8">W37→พยากรณ์</text>
+        <text x="${xDiv+4}" y="${PAD_T+14}" font-size="9" fill="#94a3b8">W47→พยากรณ์</text>
 
         <!-- 2569 actual line -->
         ${line69_actual ? `<polyline points="${line69_actual}" fill="none" stroke="${col}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>` : ''}
@@ -3874,21 +3881,21 @@ function rAmpEpiWatch(){
   if(trend < -40){
     notices.push({level:'green',icon:'📉',
       title:`Trend ลดลงชัดเจน <span style="color:#059669;font-family:var(--mono)">${trend > 0 ? '+':''}${trend}%</span>`,
-      body:`W1–W4 เฉลี่ย <strong>${avgF} ราย/สัปดาห์</strong> → W7–W10 เฉลี่ย <strong>${avgL} ราย/สัปดาห์</strong><br>
+      body:`W40–W43 เฉลี่ย <strong>${avgF} ราย/สัปดาห์</strong> → W44–W47 เฉลี่ย <strong>${avgL} ราย/สัปดาห์</strong><br>
         สอดคล้องกับ <em>Trend Component ขาลง</em> หลัง Seasonal Peak ช่วงหนาว`,
       tag:'Trend ↓↓', tagBg:'#dcfce7', tagColor:'#15803d'
     });
   } else if(trend > 20){
     notices.push({level:'red',icon:'📈',
       title:`Trend เพิ่มขึ้น <span style="color:#dc2626;font-family:var(--mono)">+${trend}%</span> — ควรระวัง`,
-      body:`W1–W4 เฉลี่ย <strong>${avgF} ราย/สัปดาห์</strong> → W7–W10 เฉลี่ย <strong>${avgL} ราย/สัปดาห์</strong><br>
+      body:`W40–W43 เฉลี่ย <strong>${avgF} ราย/สัปดาห์</strong> → W44–W47 เฉลี่ย <strong>${avgL} ราย/สัปดาห์</strong><br>
         ขณะที่จังหวัดโดยรวมลดลง — อาจมี <strong>Local Outbreak</strong> ในพื้นที่`,
       tag:'⚠️ Trend ↑', tagBg:'#fee2e2', tagColor:'#b91c1c'
     });
   } else {
     notices.push({level:'blue',icon:'➡️',
       title:`Trend ค่อนข้างคงที่ (${trend > 0 ? '+':''}${trend}%)`,
-      body:`W1–W4 เฉลี่ย ${avgF} → W7–W10 เฉลี่ย ${avgL} ราย/สัปดาห์ · ไม่มีการเปลี่ยนแปลงชัดเจน`,
+      body:`W40–W43 เฉลี่ย ${avgF} → W44–W47 เฉลี่ย ${avgL} ราย/สัปดาห์ · ไม่มีการเปลี่ยนแปลงชัดเจน`,
       tag:'Trend →', tagBg:'#dbeafe', tagColor:'#1d4ed8'
     });
   }
@@ -3985,9 +3992,9 @@ function rAmpEpiWatch(){
         <div style="font-size:9px;color:#64748b">/แสนคน</div>
       </div>
       <div style="background:rgba(255,255,255,.07);border-radius:8px;padding:8px;text-align:center">
-        <div style="font-size:9px;color:#94a3b8;margin-bottom:2px">Trend W7–W10</div>
+        <div style="font-size:9px;color:#94a3b8;margin-bottom:2px">Trend W44–W47</div>
         <div style="font-size:18px;font-weight:800;color:${trend>0?'#f87171':'#34d399'};font-family:var(--mono);line-height:1">${trend>0?'+':''}${trend}%</div>
-        <div style="font-size:9px;color:#64748b">vs W1–W4</div>
+        <div style="font-size:9px;color:#64748b">vs W40–W43</div>
       </div>
       <div style="background:rgba(255,255,255,.07);border-radius:8px;padding:8px;text-align:center">
         <div style="font-size:9px;color:#94a3b8;margin-bottom:2px">Peak</div>
@@ -4000,7 +4007,7 @@ function rAmpEpiWatch(){
       <div style="font-size:9px;color:#64748b;margin-bottom:4px">Weekly trend W1–W47 ▶</div>
       <div class="aew-sparkline">${sparkBars}</div>
       <div style="display:flex;justify-content:space-between;font-size:8px;color:#475569;margin-top:2px">
-        <span>W1</span><span>W5</span><span>W10</span>
+        <span>W1</span><span>W24</span><span>W47</span>
       </div>
     </div>
   </div>
@@ -6833,7 +6840,7 @@ function rEXEC(){
   // ── COMPARE 2568 vs 2569 (GROUND TRUTH DSS2568_WK_TOTAL) ──
   var cc = document.getElementById('exec-compare');
   if(cc){
-    var prev_total = 20842; // ผลรวมจริง DSS 2568 สัปดาห์ที่ 1–40 (DSS2568_WK_TOTAL[0..38])
+    var prev_total = (typeof DSS2568_WK_TOTAL !== "undefined") ? DSS2568_WK_TOTAL.slice(0, wk_num).reduce(function(a,b){return a+b;}, 0) : 26259; // ผลรวมจริง DSS 2568 สัปดาห์ที่ 1–47
     var diff_cases = total_cases - prev_total;
     var pct_change = ((diff_cases / prev_total) * 100).toFixed(1);
     var pct_c = parseFloat(pct_change) > 0 ? '#dc2626' : '#16a34a';
@@ -6895,13 +6902,13 @@ function rEXEC(){
   if(drel && typeof DISEASES !== 'undefined'){
     var watchDis = [
       {d: 'อุจจาระร่วง/อาหารเป็นพิษ', risk: 'high', note: 'ครองภาระกลุ่มทางเดินอาหารสูงสุด'},
-      {d: 'ไข้หวัดใหญ่', risk: 'medium', note: 'ชะลอตัวลงจากช่วงพีค'},
+      {d: 'ไข้หวัดใหญ่', risk: 'medium', note: 'สัปดาห์ที่ 47 พบ 201 ราย (สะสม 3,992 ราย)'},
       {d: 'ICD:U07 (COVID-19)', risk: 'medium', note: 'เฝ้าระวังผู้สูงอายุและ 608'},
       {d: 'ปอดบวม', risk: 'medium', note: 'พบเสียชีวิต 1 ราย'},
       {d: 'มือเท้าปาก/Entero virus', risk: 'watch', note: 'พบคลัสเตอร์ในเด็กเล็ก'},
       {d: 'Streptococcus suis', risk: 'watch', note: 'สะสม 29 ราย (ในพื้นที่ 27, นำเข้า 2 ราย) ปลอดการเสียชีวิต'},
       {d: 'Melioidosis', risk: 'watch', note: 'พบ 2 ราย เสียชีวิต 1 ราย (อ.ลี้)'},
-      {d: 'ไข้เลือดออก', risk: 'low', note: 'Post-Peak Season สะสม 68 ราย'}
+      {d: 'ไข้เลือดออก', risk: 'low', note: 'Post-Peak Season สะสม 88 ราย (รวม DHF 39 ราย)'}
     ];
     var riskConf = {
       high: {label: 'สูง (High Burden)', color: '#dc2626', bg: '#fef2f2', ico: '🔴'},
@@ -7082,7 +7089,7 @@ function rEXEC(){
         <div style="font-size:11px;color:#94a3b8">CUSUM · EWMA · Farrington Algorithm · ลำพูน ปี 2569 W1–W47</div>
       </div>
     </div>
-    <div style="background:#1e3a5f;border-radius:8px;padding:6px 12px;font-size:11px;color:#93c5fd;font-weight:700">📅 W1–W47 · 6,222 ราย</div>
+    <div style="background:#1e3a5f;border-radius:8px;padding:6px 12px;font-size:11px;color:#93c5fd;font-weight:700">📅 W1–W47 · 18,237 ราย</div>
   </div>
   <div style="background:#fff;border:1px solid var(--border);border-top:none;border-radius:0 0 14px 14px;padding:20px 22px;margin-bottom:16px">
     <div class="ews-kpi-grid" id="ews-kpi-grid"></div>
@@ -7106,7 +7113,7 @@ function rEXEC(){
       <table class="ews-table">
         <thead><tr>
           <th>#</th><th>โรค</th><th>Algorithm</th>
-          <th class="r">W37 ราย</th><th class="r">Rate/แสน</th>
+          <th class="r">W47 ราย</th><th class="r">Rate/แสน</th>
           <th>CUSUM C(t)</th><th>EWMA z</th><th>Farrington RR</th>
           <th>สถานะ</th><th>Sparkline</th>
         </tr></thead>
@@ -7171,7 +7178,7 @@ function rEXEC(){
         <div style="font-size:11px;color:#a5b4fc">Onset Date → Report Date · System Performance สสจ.ลำพูน ปี 2569</div>
       </div>
     </div>
-    <div style="background:#2d1b6e;border-radius:8px;padding:6px 12px;font-size:11px;color:#c4b5fd;font-weight:700">📅 W1–W47 · 6,222 ราย</div>
+    <div style="background:#2d1b6e;border-radius:8px;padding:6px 12px;font-size:11px;color:#c4b5fd;font-weight:700">📅 W1–W47 · 18,237 ราย</div>
   </div>
   <div style="background:#fff;border:1px solid var(--border);border-top:none;border-radius:0 0 14px 14px;padding:20px 22px;margin-bottom:16px">
     <div class="rdm-kpi-grid" id="rdm-kpi-grid"></div>
