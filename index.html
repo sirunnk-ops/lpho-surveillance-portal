@@ -357,10 +357,10 @@
       <button class="tab-btn active" id="tab-surv" onclick="switchModule('surv')" role="tab" aria-selected="true">
         <span class="tab-icon">🛡️</span>
         <div class="tab-title">
-          <span class="tab-name">1. เฝ้าระวัง 55 โรค</span>
-          <span class="tab-sub">55 Diseases (W49: 19,180 ราย)</span>
+          <span class="tab-name">1. เฝ้าระวัง 61 โรค</span>
+          <span class="tab-sub">61 Diseases · พ.ร.บ. ฉบับที่ 4 (W49: 19,180 ราย)</span>
         </div>
-        <span class="tab-badge badge-surv">55 โรค</span>
+        <span class="tab-badge badge-surv">61 โรค</span>
       </button>
 
       <button class="tab-btn" id="tab-weekly" onclick="switchModule('weekly')" role="tab" aria-selected="false">
@@ -403,7 +403,7 @@
 
   <!-- VIEWPORT: 5 MODULE IFRAMES -->
   <main class="viewport-container">
-    <iframe id="frame-surv" class="module-frame active" src="surv55.html" title="55 Diseases Surveillance Dashboard"></iframe>
+    <iframe id="frame-surv" class="module-frame active" src="surv55.html" title="61 Diseases Surveillance Dashboard (ประกาศฯ ฉบับที่ 4 พ.ศ. 2569)"></iframe>
     <iframe id="frame-weekly" class="module-frame" src="weekly.html" title="Weekly Surveillance Dashboard"></iframe>
     <iframe id="frame-tb" class="module-frame" src="tb.html" title="TB Surveillance Dashboard"></iframe>
     <iframe id="frame-dengue" class="module-frame" src="dengue.html" title="Dengue Intelligence Dashboard"></iframe>
@@ -418,7 +418,7 @@
 
   <script>
     const MODULES = {
-      'surv': { frame: 'frame-surv', tab: 'tab-surv', title: 'ระบบรายงานเฝ้าระวังทางระบาดวิทยา 55 โรค จ.ลำพูน (Wk49/2569)', url: 'surv55.html' },
+      'surv': { frame: 'frame-surv', tab: 'tab-surv', title: 'ระบบรายงานเฝ้าระวังทางระบาดวิทยา 61 โรค จ.ลำพูน (Wk49/2569)', url: 'surv55.html' },
       'weekly': { frame: 'frame-weekly', tab: 'tab-weekly', title: 'รายงานโรคเฝ้าระวัง จ.ลำพูน — สัปดาห์ที่ 49/2569', url: 'weekly.html' },
       'tb': { frame: 'frame-tb', tab: 'tab-tb', title: 'LPHO-TB Dashboard — สสจ.ลำพูน (อัปเดต W46 ปีงบ 2570 & สรุปปีงบ 2569)', url: 'tb.html' },
       'dengue': { frame: 'frame-dengue', tab: 'tab-dengue', title: 'LPHO–Dengue Intelligence Dashboard — สัปดาห์ที่ 49/2569 (ข้อมูล ณ 6 ธ.ค. 2569)', url: 'dengue.html' },
