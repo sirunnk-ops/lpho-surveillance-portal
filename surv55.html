@@ -3167,8 +3167,10 @@ function gv(v){
     if(yp) yp.style.display='none';
     if(yb){yb.style.background='#f0fdf4';yb.style.color='#15803d';}
   }
-  const ALL=['v-exec','v-kpi','v-ov','v-dis','v-grp','v-wk','v-amp','v-fc','vmap','v-popadj','v-eis','v-ews','v-rdm'];
+  const ALL=['v-exec','v-kpi','v-ov','v-dis','v-grp','v-wk','v-amp','v-fc','vmap','v-popadj','v-eis','v-ews','v-rdm','amp-epi-watch'];
   ALL.forEach(id=>{const e=document.getElementById(id);if(e)e.style.display='none';});
+  if(v==='amp'){const aew=document.getElementById('amp-epi-watch');if(aew)aew.style.display='block';}
+  window.scrollTo(0, 0);
 
   // แสดง active pill
   document.querySelectorAll('.npill').forEach((t,i)=>{
@@ -4042,28 +4044,29 @@ function rAmpEpiWatch(){
 
 // ═══ NAV STRIP ═══
 function gvPop(){
-  // ซ่อนทุก view
-  ['v-ov','v-dis','v-grp','v-wk','v-amp','v-fc','v-eis','v-popadj'].forEach(id=>{
+  // ซ่อนทุก view ครบทั้ง 13 โมดูล + amp-epi-watch
+  ['v-exec','v-kpi','v-ov','v-dis','v-grp','v-wk','v-amp','v-fc','vmap','v-popadj','v-eis','v-ews','v-rdm','amp-epi-watch'].forEach(id=>{
     const el=document.getElementById(id);
     if(el) el.style.display='none';
   });
-  const vm=document.getElementById('vmap');
-  if(vm) vm.style.display='none';
   // แสดง popadj
   const pa=document.getElementById('v-popadj');
-  if(pa){ pa.style.display='block'; rPopAdj(); }
+  if(pa){ pa.style.display='block'; if(typeof rPopAdj==='function') rPopAdj(); }
   // sync nav buttons
   document.querySelectorAll('.ns-btn').forEach(b=>{
     b.classList.toggle('on', b.getAttribute('data-tab') === 'pop');
   });
+  window.scrollTo(0, 0);
 }
 
 function gvS(v){
   document.querySelectorAll('.ns-btn').forEach(b=>{
     b.classList.toggle('on', b.getAttribute('data-tab') === v);
   });
-  const ALL=['v-exec','v-kpi','v-ov','v-dis','v-grp','v-wk','v-amp','v-fc','vmap','v-popadj','v-eis','v-ews','v-rdm'];
+  const ALL=['v-exec','v-kpi','v-ov','v-dis','v-grp','v-wk','v-amp','v-fc','vmap','v-popadj','v-eis','v-ews','v-rdm','amp-epi-watch'];
   ALL.forEach(id=>{const e=document.getElementById(id);if(e)e.style.display='none';});
+  if(v==='amp'){const aew=document.getElementById('amp-epi-watch');if(aew)aew.style.display='block';}
+  window.scrollTo(0, 0);
 
   if(v==='exec'){
     const el=document.getElementById('v-exec');
