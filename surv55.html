@@ -2885,7 +2885,7 @@ const SUIS_FESTIVAL_WAVES_2569 = [
 ];
 
 const RABIES_SUSPECTED_2569 = [
-  { id: 1, w: null, date: 'ปี 2569 (รอระบุสัปดาห์)', hospital: 'รพ.ลำพูน', origin: 'เฝ้าระวังในพื้นที่', lab: 'สงสัย → Lab Negative / ปิดเคส', detail: 'ผู้ป่วยเข้าเกณฑ์สงสัยโรคพิษสุนัขบ้า (R/O Rabies) ที่ รพ.ลำพูน ดำเนินการแยกกัก เฝ้าระวัง และปิดเหตุการณ์แล้ว (ยืนยัน 0 ราย)' },
+  { id: 1, w: null, date: 'ม.ค.–มี.ค. 69 (Q1 · รอยืนยันสัปดาห์)', hospital: 'รพ.ลำพูน (ต.เวียงยอง อ.เมือง)', origin: 'เฝ้าระวังในพื้นที่ (สุนัขที่เก็บมาเลี้ยงกัด)', lab: 'สงสัย → Lab Negative / ปิดเคส', detail: 'ผู้ป่วยชาย ต.เวียงยอง อ.เมืองลำพูน ประวัติถูกสุนัขที่เก็บมาเลี้ยงกัด เข้ารับการเฝ้าระวังเกณฑ์สงสัยโรคพิษสุนัขบ้า (R/O Rabies) ที่ รพ.ลำพูน ปิดเหตุการณ์แล้ว (ยืนยัน 0 ราย)' },
   { id: 2, w: 49, date: '30 พ.ย.–3 ธ.ค. 69', hospital: 'รพ.บ้านธิ → ส่งต่อ รพ.ลำพูน', origin: 'นำเข้าข้ามจังหวัด (อ.งาว จ.ลำปาง)', lab: 'Nested RT-PCR Negative ทั้ง 3 ตัวอย่าง', detail: 'ถูกสุนัขเลี้ยงปล่อยกัด (18 พ.ย.) ส่งตรวจน้ำลาย/ปมรากผม/ปัสสาวะที่ สวส. กรมวิทยาศาสตร์การแพทย์ ผล Negative ทั้ง 3 ชนิด (3 ธ.ค. 69) อาการทุเลา ปิดเหตุการณ์ M-EBS แล้ว' }
 ];
 
@@ -2926,6 +2926,12 @@ function renderSuisFestivalPanel(groupKey) {
   const yOf = (val) => padT + plotH - (val / maxY) * plotH;
 
   let bandsSvg = '';
+  // Q1 (W1-W13) honest range badge for Suspected Rabies #1 (Lamphun Hospital, Wiang Yong, Jan-Mar 2569)
+  const q1X = padL;
+  const q1W = 13 * barStep;
+  bandsSvg += `<rect x="${q1X.toFixed(1)}" y="${padT}" width="${q1W.toFixed(1)}" height="${plotH}" fill="rgba(245,158,11,0.06)" stroke="#d97706" stroke-dasharray="4,4" stroke-width="1" rx="4"/>`;
+  bandsSvg += `<text x="${(q1X + q1W/2).toFixed(1)}" y="${padT + 14}" text-anchor="middle" font-size="9" font-weight="700" fill="#b45309">🐶 R/O Rabies #1 (รพ.ลำพูน · ต.เวียงยอง)</text>`;
+  bandsSvg += `<text x="${(q1X + q1W/2).toFixed(1)}" y="${padT + 25}" text-anchor="middle" font-size="8" fill="#92400e">ช่วง ม.ค.–มี.ค. 69 (Lab Negative · รอยืนยันสัปดาห์)</text>`;
   SUIS_FESTIVAL_WAVES_2569.forEach((sz, idx) => {
     const bx = padL + (sz.w1 - 1) * barStep;
     const bw = (sz.w2 - sz.w1 + 1) * barStep;
