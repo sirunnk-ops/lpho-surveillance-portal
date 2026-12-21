@@ -2874,14 +2874,14 @@ function renderMpoxSeasonalPanel(groupKey) {
 }
 
 
-// ═══ S. SUIS FESTIVAL, LOCAL MERIT-MAKING, CROSS-PROVINCE IMPORT & SUSPECTED RABIES SIGNALS ═══
+// ═══ ZOONOSES SEPARATE PANELS: (1) S. SUIS FESTIVAL & IMPORT + (2) R/O RABIES SURVEILLANCE ═══
 const SUIS_FESTIVAL_WAVES_2569 = [
   { name: '💦 ปี๋ใหม่เมือง / สงกรานต์', period: 'W15–W16 (เม.ย.)', w1: 15, w2: 16, cases: 2, driver: 'การสังสรรค์ครอบครัวและบริโภคลาบหมูดิบ/หลู้ช่วงสงกรานต์', fill: 'rgba(14,165,233,0.13)', stroke: '#0284c7', text: '#0369a1' },
   { name: '🛕 สรงน้ำพระธาตุฯ / วิสาขบูชา', period: 'W20–W24 (พ.ค.–มิ.ย.)', w1: 20, w2: 24, cases: 10, driver: 'Peak ระลอกที่ 1 (W21 สูงสุด 5 ราย) — งานประเพณีสรงน้ำพระธาตุหริภุญชัย ปอยหลวง และเลี้ยงผีปู่ย่า', fill: 'rgba(220,38,38,0.13)', stroke: '#dc2626', text: '#b91c1c' },
   { name: '🕯️ อาสาฬหบูชา / เข้าพรรษา', period: 'W28–W30 (ก.ค.)', w1: 28, w2: 30, cases: 7, driver: 'Peak ระลอกที่ 2 (W29–30 สัปดาห์ละ 3 ราย) — งานบุญเข้าพรรษาและการล้มหมูในชุมชน', fill: 'rgba(234,88,12,0.14)', stroke: '#ea580c', text: '#c2410c' },
   { name: '🌾 ตานก๋วยสลาก / สลากย้อม', period: 'W35–W38 (ส.ค.–ก.ย.)', w1: 35, w2: 38, cases: 3, driver: 'ประเพณีตานก๋วยสลาก (กินสลาก) งานบุญสำคัญของชุมชน จ.ลำพูน', fill: 'rgba(16,185,129,0.13)', stroke: '#059669', text: '#047857' },
   { name: '🏮 กฐิน / ลอยกระทง-ยี่เป็ง', period: 'W42–W45 (ต.ค.–พ.ย.)', w1: 42, w2: 45, cases: 6, driver: 'งานบุญออกพรรษา–กฐิน–ยี่เป็ง + พบเคสเชื่อมโยงซัพพลายเชนเลือดหมูสดข้ามจังหวัดจากตลาด จ.เชียงใหม่', fill: 'rgba(139,92,246,0.14)', stroke: '#7c3aed', text: '#6d28d9' },
-  { name: '🎄 ส่งท้ายปีเก่า / ปีใหม่', period: 'W49–W52 (ธ.ค.)', w1: 49, w2: 52, cases: 1, driver: 'พบเคส S. suis W50 (อ.บ้านโฮ่ง) + เคสสงสัย Rabies W49 (รพ.บ้านธิ/รพ.ลำพูน, Lab Negative) — เฝ้าระวังเข้มข้นช่วงปีใหม่ 2570', fill: 'rgba(245,158,11,0.14)', stroke: '#d97706', text: '#b45309' }
+  { name: '🎄 ส่งท้ายปีเก่า / ปีใหม่', period: 'W49–W52 (ธ.ค.)', w1: 49, w2: 52, cases: 1, driver: 'พบเคส S. suis W50 (อ.บ้านโฮ่ง) — เฝ้าระวังเข้มข้นช่วงงานเลี้ยงส่งท้ายปีเก่าต้อนรับปีใหม่ 2570', fill: 'rgba(245,158,11,0.14)', stroke: '#d97706', text: '#b45309' }
 ];
 
 const RABIES_SUSPECTED_2569 = [
@@ -2898,83 +2898,24 @@ function renderSuisFestivalPanel(groupKey) {
   }
   box.style.display = 'block';
 
-  const rawArr = (typeof WEEKLY_BY_DIS !== 'undefined' && WEEKLY_BY_DIS['Streptococcus suis'])
-    ? WEEKLY_BY_DIS['Streptococcus suis']
-    : [];
   const WMAX = 52;
+  const rawSuis = (typeof WEEKLY_BY_DIS !== 'undefined' && WEEKLY_BY_DIS['Streptococcus suis']) ? WEEKLY_BY_DIS['Streptococcus suis'] : [];
   const wVals = new Array(WMAX).fill(0);
-  rawArr.forEach((v, i) => { if (i < WMAX) wVals[i] = v; });
+  rawSuis.forEach((v, i) => { if (i < WMAX) wVals[i] = v; });
 
-  const wRabSusp = new Array(WMAX).fill(0);
-  RABIES_SUSPECTED_2569.forEach(r => { if (r.w && r.w >= 1 && r.w <= WMAX) wRabSusp[r.w - 1]++; });
-
-  const totCases = wVals.reduce((a, b) => a + b, 0); // 31 cases
-  const inProv = totCases - 2; // 29 in-province
-  const importedProv = 2;      // 2 out-of-province treated in Lamphun
+  const totCases = wVals.reduce((a, b) => a + b, 0);
+  const inProv = totCases - 2;
+  const importedProv = 2;
   const festivalLinked = SUIS_FESTIVAL_WAVES_2569.reduce((a, b) => a + b.cases, 0);
   const festivalPct = totCases > 0 ? ((festivalLinked / totCases) * 100).toFixed(1) : '0.0';
-  const totRabSusp = RABIES_SUSPECTED_2569.length;
 
-  const svgW = 940, svgH = 295;
+  const svgW = 940, svgH = 290;
   const padL = 42, padR = 18, padT = 46, padB = 46;
   const plotW = svgW - padL - padR;
   const plotH = svgH - padT - padB;
-  const maxY = Math.max(6, Math.max(...wVals.map((v, i) => v + wRabSusp[i])) + 1);
   const barStep = plotW / WMAX;
   const barW = Math.max(8, barStep * 0.68);
   const xOf = (w) => padL + (w - 1) * barStep + (barStep - barW) / 2;
-  const yOf = (val) => padT + plotH - (val / maxY) * plotH;
-
-  let bandsSvg = '';
-  // Q1 (W1-W13) honest range badge for Suspected Rabies #1 (Lamphun Hospital, Wiang Yong, Jan-Mar 2569)
-  const q1X = padL;
-  const q1W = 13 * barStep;
-  bandsSvg += `<rect x="${q1X.toFixed(1)}" y="${padT}" width="${q1W.toFixed(1)}" height="${plotH}" fill="rgba(245,158,11,0.06)" stroke="#d97706" stroke-dasharray="4,4" stroke-width="1" rx="4"/>`;
-  bandsSvg += `<text x="${(q1X + q1W/2).toFixed(1)}" y="${padT + 14}" text-anchor="middle" font-size="9" font-weight="700" fill="#b45309">🐶 R/O Rabies #1 (รพ.ลำพูน · ต.เวียงยอง)</text>`;
-  bandsSvg += `<text x="${(q1X + q1W/2).toFixed(1)}" y="${padT + 25}" text-anchor="middle" font-size="8" fill="#92400e">ช่วง ม.ค.–มี.ค. 69 (Lab Negative · รอยืนยันสัปดาห์)</text>`;
-  SUIS_FESTIVAL_WAVES_2569.forEach((sz, idx) => {
-    const bx = padL + (sz.w1 - 1) * barStep;
-    const bw = (sz.w2 - sz.w1 + 1) * barStep;
-    const cx = bx + bw / 2;
-    const labelY = idx % 2 === 0 ? padT - 20 : padT - 8;
-    bandsSvg += `<rect x="${bx.toFixed(1)}" y="${padT}" width="${bw.toFixed(1)}" height="${plotH}" fill="${sz.fill}" stroke="${sz.stroke}" stroke-dasharray="3,3" stroke-width="1" rx="4"/>`;
-    bandsSvg += `<text x="${cx.toFixed(1)}" y="${labelY}" text-anchor="middle" font-size="9.5" font-weight="700" fill="${sz.text}">${sz.name}</text>`;
-  });
-
-  let gridSvg = '';
-  for (let yv = 0; yv <= maxY; yv++) {
-    const yy = yOf(yv);
-    gridSvg += `<line x1="${padL}" y1="${yy.toFixed(1)}" x2="${svgW - padR}" y2="${yy.toFixed(1)}" stroke="${yv === 0 ? '#94a3b8' : '#e2e8f0'}" stroke-width="${yv === 0 ? 1.2 : 1}"/>`;
-    gridSvg += `<text x="${padL - 8}" y="${(yy + 3.5).toFixed(1)}" text-anchor="end" font-size="10" fill="#64748b" font-family="var(--mono)">${yv}</text>`;
-  }
-
-  let barsSvg = '';
-  for (let w = 1; w <= WMAX; w++) {
-    const val = wVals[w - 1];
-    const rVal = wRabSusp[w - 1];
-    const tot = val + rVal;
-    const bx = xOf(w);
-    let curY = 0;
-    if (val > 0) {
-      const h = (val / maxY) * plotH;
-      const isCrossSupply = (w === 44 || w === 45);
-      const fillCol = isCrossSupply ? '#7c3aed' : (val >= 3 ? '#dc2626' : '#0f766e');
-      barsSvg += `<rect x="${bx.toFixed(1)}" y="${yOf(curY + val).toFixed(1)}" width="${barW.toFixed(1)}" height="${h.toFixed(1)}" fill="${fillCol}" rx="2"><title>W${w}: ผู้ป่วยยืนยัน S. suis ${val} ราย${isCrossSupply ? ' (รวมเคสเชื่อมโยงซัพพลายเชนข้ามจังหวัด)' : ''}</title></rect>`;
-      curY += val;
-    }
-    if (rVal > 0) {
-      const h = (rVal / maxY) * plotH;
-      barsSvg += `<rect x="${bx.toFixed(1)}" y="${yOf(curY + rVal).toFixed(1)}" width="${barW.toFixed(1)}" height="${h.toFixed(1)}" fill="#f59e0b" stroke="#92400e" stroke-width="1.2" stroke-dasharray="2,1" rx="2"><title>W${w}: เคสสงสัย Rabies (R/O Rabies · Lab Negative) ${rVal} ราย (รพ.บ้านธิ/รพ.ลำพูน)</title></rect>`;
-      curY += rVal;
-    }
-    if (tot > 0) {
-      const lbl = rVal > 0 && val === 0 ? `R${rVal}` : `${tot}`;
-      barsSvg += `<text x="${(bx + barW / 2).toFixed(1)}" y="${(yOf(tot) - 5).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="800" fill="${rVal > 0 && val === 0 ? '#b45309' : '#0f172a'}" font-family="var(--mono)">${lbl}</text>`;
-    }
-    if (w === 1 || w % 4 === 0 || val >= 2 || rVal > 0 || w === 50 || w === 51) {
-      barsSvg += `<text x="${(bx + barW / 2).toFixed(1)}" y="${padT + plotH + 15}" text-anchor="middle" font-size="8.5" font-weight="${tot > 0 ? '700' : '400'}" fill="${tot > 0 ? '#0f172a' : '#64748b'}" font-family="var(--mono)">W${w}</text>`;
-    }
-  }
 
   const months = [
     { m: 'ม.ค.', w: 2.5 }, { m: 'ก.พ.', w: 7 }, { m: 'มี.ค.', w: 11 }, { m: 'เม.ย. (สงกรานต์)', w: 15.5 },
@@ -2987,6 +2928,43 @@ function renderSuisFestivalPanel(groupKey) {
     monthSvg += `<text x="${mx.toFixed(1)}" y="${svgH - 8}" text-anchor="middle" font-size="8.5" font-weight="600" fill="#475569">${mo.m}</text>`;
   });
 
+  // ── CHART 1: PURE S. SUIS EPI-CURVE (W1-W52) ──
+  const maxY1 = Math.max(6, Math.max(...wVals) + 1);
+  const yOf1 = (val) => padT + plotH - (val / maxY1) * plotH;
+
+  let bands1 = '';
+  SUIS_FESTIVAL_WAVES_2569.forEach((sz, idx) => {
+    const bx = padL + (sz.w1 - 1) * barStep;
+    const bw = (sz.w2 - sz.w1 + 1) * barStep;
+    const cx = bx + bw / 2;
+    const labelY = idx % 2 === 0 ? padT - 20 : padT - 8;
+    bands1 += `<rect x="${bx.toFixed(1)}" y="${padT}" width="${bw.toFixed(1)}" height="${plotH}" fill="${sz.fill}" stroke="${sz.stroke}" stroke-dasharray="3,3" stroke-width="1" rx="4"/>`;
+    bands1 += `<text x="${cx.toFixed(1)}" y="${labelY}" text-anchor="middle" font-size="9.5" font-weight="700" fill="${sz.text}">${sz.name}</text>`;
+  });
+
+  let grid1 = '';
+  for (let yv = 0; yv <= maxY1; yv++) {
+    const yy = yOf1(yv);
+    grid1 += `<line x1="${padL}" y1="${yy.toFixed(1)}" x2="${svgW - padR}" y2="${yy.toFixed(1)}" stroke="${yv === 0 ? '#94a3b8' : '#e2e8f0'}" stroke-width="${yv === 0 ? 1.2 : 1}"/>`;
+    grid1 += `<text x="${padL - 8}" y="${(yy + 3.5).toFixed(1)}" text-anchor="end" font-size="10" fill="#64748b" font-family="var(--mono)">${yv}</text>`;
+  }
+
+  let bars1 = '';
+  for (let w = 1; w <= WMAX; w++) {
+    const val = wVals[w - 1];
+    const bx = xOf(w);
+    if (val > 0) {
+      const h = (val / maxY1) * plotH;
+      const isCrossSupply = (w === 44 || w === 45);
+      const fillCol = isCrossSupply ? '#7c3aed' : (val >= 3 ? '#dc2626' : '#0f766e');
+      bars1 += `<rect x="${bx.toFixed(1)}" y="${yOf1(val).toFixed(1)}" width="${barW.toFixed(1)}" height="${h.toFixed(1)}" fill="${fillCol}" rx="2"><title>W${w}: ผู้ป่วยยืนยัน S. suis ${val} ราย${isCrossSupply ? ' (รวมเคสเชื่อมโยงซัพพลายเชนข้ามจังหวัด)' : ''}</title></rect>`;
+      bars1 += `<text x="${(bx + barW / 2).toFixed(1)}" y="${(yOf1(val) - 5).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="800" fill="#0f172a" font-family="var(--mono)">${val}</text>`;
+    }
+    if (w === 1 || w % 4 === 0 || val >= 2 || w === 50 || w === 51) {
+      bars1 += `<text x="${(bx + barW / 2).toFixed(1)}" y="${padT + plotH + 15}" text-anchor="middle" font-size="8.5" font-weight="${val > 0 ? '700' : '400'}" fill="${val > 0 ? '#0f172a' : '#64748b'}" font-family="var(--mono)">W${w}</text>`;
+    }
+  }
+
   const waveRows = SUIS_FESTIVAL_WAVES_2569.map(wv => {
     const share = totCases > 0 ? ((wv.cases / totCases) * 100).toFixed(1) : '0.0';
     return `<tr>
@@ -2998,6 +2976,61 @@ function renderSuisFestivalPanel(groupKey) {
     </tr>`;
   }).join('');
 
+  // ── CHART 2: SEPARATE R/O RABIES SURVEILLANCE & ANIMAL BITE CONTEXT (W1-W52) ──
+  const rawBite = (typeof WEEKLY_BY_DIS !== 'undefined' && WEEKLY_BY_DIS['สัตว์กัด/ข่วน (เฝ้าระวัง)']) ? WEEKLY_BY_DIS['สัตว์กัด/ข่วน (เฝ้าระวัง)'] : [];
+  const wBite = new Array(WMAX).fill(0);
+  rawBite.forEach((v, i) => { if (i < WMAX) wBite[i] = v; });
+  const maxBite = Math.max(50, Math.max(...wBite));
+  const totBiteDDS = wBite.reduce((a, b) => a + b, 0);
+
+  const svgH2 = 240;
+  const padT2 = 36, padB2 = 44;
+  const plotH2 = svgH2 - padT2 - padB2;
+  const maxY2 = 2; // 0..2 scale for R/O Rabies cases
+  const yOf2 = (val) => padT2 + plotH2 - (val / maxY2) * plotH2;
+  const yOfBite = (val) => padT2 + plotH2 - (val / maxBite) * (plotH2 * 0.72);
+
+  let grid2 = '';
+  for (let yv = 0; yv <= maxY2; yv++) {
+    const yy = yOf2(yv);
+    grid2 += `<line x1="${padL}" y1="${yy.toFixed(1)}" x2="${svgW - padR}" y2="${yy.toFixed(1)}" stroke="${yv === 0 ? '#94a3b8' : '#e2e8f0'}" stroke-width="${yv === 0 ? 1.2 : 1}"/>`;
+    grid2 += `<text x="${padL - 8}" y="${(yy + 3.5).toFixed(1)}" text-anchor="end" font-size="10" fill="#92400e" font-family="var(--mono)">${yv}</text>`;
+  }
+
+  // Q1 range band for R/O Rabies #1 (Lamphun Hospital, Wiang Yong, Jan-Mar 2569)
+  const q1X = padL;
+  const q1W = 13 * barStep;
+  let bands2 = `<rect x="${q1X.toFixed(1)}" y="${padT2}" width="${q1W.toFixed(1)}" height="${plotH2}" fill="rgba(245,158,11,0.12)" stroke="#d97706" stroke-dasharray="4,3" stroke-width="1.2" rx="4"/>`;
+  bands2 += `<text x="${(q1X + q1W/2).toFixed(1)}" y="${padT2 - 14}" text-anchor="middle" font-size="10" font-weight="700" fill="#b45309">🐶 R/O Rabies #1 (รพ.ลำพูน · ต.เวียงยอง)</text>`;
+  bands2 += `<text x="${(q1X + q1W/2).toFixed(1)}" y="${padT2 - 3}" text-anchor="middle" font-size="8.5" fill="#92400e">ช่วง ม.ค.–มี.ค. 69 (Lab Negative · รอยืนยันสัปดาห์)</text>`;
+
+  let bars2 = '';
+  for (let w = 1; w <= WMAX; w++) {
+    const bv = wBite[w - 1];
+    const bx = xOf(w);
+    // Soft grey-blue background bar for weekly animal bite surveillance context
+    if (bv > 0) {
+      const bh = padT2 + plotH2 - yOfBite(bv);
+      bars2 += `<rect x="${bx.toFixed(1)}" y="${yOfBite(bv).toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" fill="rgba(148,163,184,0.28)" rx="2"><title>W${w}: สัมผัสสัตว์กัดข่วน (รง.506) ${bv} ราย</title></rect>`;
+    }
+    // W49 verified R/O Rabies #2 (Ban Thi -> Lamphun, Nested RT-PCR Negative)
+    if (w === 49) {
+      const rh = (1 / maxY2) * plotH2;
+      bars2 += `<rect x="${bx.toFixed(1)}" y="${yOf2(1).toFixed(1)}" width="${barW.toFixed(1)}" height="${rh.toFixed(1)}" fill="#f59e0b" stroke="#92400e" stroke-width="1.5" stroke-dasharray="3,1" rx="2"><title>W49: R/O Rabies #2 (รพ.บ้านธิ → รพ.ลำพูน · Nested RT-PCR Negative ทั้ง 3 ตัวอย่าง)</title></rect>`;
+      bars2 += `<text x="${(bx + barW/2).toFixed(1)}" y="${(yOf2(1) - 16).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#b45309">🐶 R/O #2</text>`;
+      bars2 += `<text x="${(bx + barW/2).toFixed(1)}" y="${(yOf2(1) - 5).toFixed(1)}" text-anchor="middle" font-size="8.5" font-weight="700" fill="#92400e">W49 (รพ.บ้านธิ)</text>`;
+    }
+    if (w === 1 || w % 4 === 0 || w === 49 || w === 51) {
+      bars2 += `<text x="${(bx + barW / 2).toFixed(1)}" y="${padT2 + plotH2 + 15}" text-anchor="middle" font-size="8.5" font-weight="${w === 49 ? '800' : '400'}" fill="${w === 49 ? '#b45309' : '#64748b'}" font-family="var(--mono)">W${w}</text>`;
+    }
+  }
+
+  let monthSvg2 = '';
+  months.forEach(mo => {
+    const mx = padL + (mo.w - 1) * barStep;
+    monthSvg2 += `<text x="${mx.toFixed(1)}" y="${svgH2 - 7}" text-anchor="middle" font-size="8.5" font-weight="600" fill="#475569">${mo.m}</text>`;
+  });
+
   const rabRows = RABIES_SUSPECTED_2569.map(r => `<tr>
     <td style="font-family:var(--mono);font-weight:700;color:#92400e;">รายที่ ${r.id}</td>
     <td style="font-family:var(--mono);font-size:12px;white-space:nowrap;">${r.w ? 'W' + r.w + ' · ' : ''}${r.date}</td>
@@ -3008,24 +3041,24 @@ function renderSuisFestivalPanel(groupKey) {
   </tr>`).join('');
 
   box.innerHTML = `
-    <div class="panel" style="border:1.5px solid #cbd5e1; border-top:4px solid #dc2626; background:#ffffff;">
+    <!-- PANEL 1: PURE S. SUIS FESTIVAL & CROSS-PROVINCE INTELLIGENCE -->
+    <div class="panel" style="border:1.5px solid #cbd5e1; border-top:4px solid #dc2626; background:#ffffff; margin-bottom:18px;">
       <div class="sh" style="flex-wrap:wrap; gap:8px;">
         <div>
-          <div class="st" style="color:#0f172a;">🐷🐶 Zoonoses Epi-Curve (W1–W52) · S. suis เชื่อมโยงเทศกาล/งานบุญล้านนา + นำเข้าข้าม จว. และเคสสงสัย Rabies (${totRabSusp} ราย)</div>
-          <div style="font-size:12px; color:#64748b; margin-top:2px;">วิเคราะห์ความสัมพันธ์ของ S. suis (${totCases} ราย · CFR 0.00%) กับปฏิทินงานบุญสำคัญของ จ.ลำพูน, ปัจจัยนำเข้าข้ามจังหวัด และสัญญาณเฝ้าระวังผู้ป่วยสงสัยโรคพิษสุนัขบ้า (R/O Rabies ${totRabSusp} ราย · ยืนยัน 0 ราย)</div>
+          <div class="st" style="color:#0f172a;">🐷 1. กราฟ S. suis (ไข้หูดับ) รายสัปดาห์ (W1–W52) · เชื่อมโยงเทศกาล/งานบุญล้านนา และมิตินำเข้าข้ามจังหวัด</div>
+          <div style="font-size:12px; color:#64748b; margin-top:2px;">วิเคราะห์ความสัมพันธ์ของ S. suis สะสม ${totCases} ราย (CFR 0.00%) กับปฏิทินงานบุญสำคัญของ จ.ลำพูน และผู้ป่วย/วัตถุดิบนำเข้าจากต่างจังหวัด</div>
         </div>
-        <span style="background:#fee2e2;color:#b91c1c;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;">🎯 S. suis ${festivalPct}% สัมพันธ์เทศกาล · R/O Rabies ${totRabSusp} ราย (Lab ลบ)</span>
+        <span style="background:#fee2e2;color:#b91c1c;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;">🎯 ${festivalPct}% เกิดสัมพันธ์กับช่วงเทศกาล/งานบุญ</span>
       </div>
 
-      <!-- KPI STRIP -->
-      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(175px, 1fr)); gap:10px; margin:12px 0 14px 0;">
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(185px, 1fr)); gap:10px; margin:12px 0 14px 0;">
         <div style="background:#f0fdfa; border:1px solid #99f6e4; border-radius:10px; padding:10px 14px;">
-          <div style="font-size:11px; color:#0f766e; font-weight:700;">🏠 S. suis ในพื้นที่ จ.ลำพูน</div>
+          <div style="font-size:11px; color:#0f766e; font-weight:700;">🏠 S. suis ภูมิลำเนาในพื้นที่ จ.ลำพูน</div>
           <div style="font-size:21px; font-weight:800; color:#0d9488; font-family:var(--mono); margin-top:2px;">${inProv} <span style="font-size:11.5px; font-weight:600;">ราย (${((inProv/totCases)*100).toFixed(1)}%)</span></div>
           <div style="font-size:10.5px; color:#115e59; margin-top:2px;">กระจาย 7 อำเภอ (อ.ทุ่งหัวช้าง = 0 ราย)</div>
         </div>
         <div style="background:#f5f3ff; border:1px solid #ddd6fe; border-radius:10px; padding:10px 14px;">
-          <div style="font-size:11px; color:#5b21b6; font-weight:700;">🚗 S. suis ต่างจังหวัด / ข้ามเขต</div>
+          <div style="font-size:11px; color:#5b21b6; font-weight:700;">🚗 ผู้ป่วยต่างจังหวัด / นำเข้าข้ามเขต</div>
           <div style="font-size:21px; font-weight:800; color:#7c3aed; font-family:var(--mono); margin-top:2px;">${importedProv} <span style="font-size:11.5px; font-weight:600;">ราย (${((importedProv/totCases)*100).toFixed(1)}%)</span></div>
           <div style="font-size:10.5px; color:#4c1d95; margin-top:2px;">+ ซัพพลายเชนเลือดหมูสดจากตลาด เชียงใหม่</div>
         </div>
@@ -3034,40 +3067,31 @@ function renderSuisFestivalPanel(groupKey) {
           <div style="font-size:18px; font-weight:800; color:#dc2626; margin-top:4px;">พ.ค. (10) & ก.ค. (7)</div>
           <div style="font-size:10.5px; color:#7f1d1d; margin-top:2px;">สรงน้ำพระธาตุหริภุญชัย & เข้าพรรษา</div>
         </div>
-        <div style="background:#fffbeb; border:1.5px dashed #f59e0b; border-radius:10px; padding:10px 14px;">
-          <div style="font-size:11px; color:#92400e; font-weight:700;">🐶 สงสัย Rabies (R/O Rabies)</div>
-          <div style="font-size:21px; font-weight:800; color:#d97706; font-family:var(--mono); margin-top:2px;">${totRabSusp} <span style="font-size:11.5px; font-weight:600;">ราย (ยืนยัน 0)</span></div>
-          <div style="font-size:10.5px; color:#78350f; margin-top:2px;">รพ.ลำพูน 1 · รพ.บ้านธิ 1 (W49 Lab Negative)</div>
-        </div>
         <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:10px; padding:10px 14px;">
-          <div style="font-size:11px; color:#166534; font-weight:700;">🛡️ Zero Death Invariant</div>
+          <div style="font-size:11px; color:#166534; font-weight:700;">🛡️ อัตราป่วยตาย S. suis (CFR)</div>
           <div style="font-size:21px; font-weight:800; color:#15803d; font-family:var(--mono); margin-top:2px;">0.00% <span style="font-size:11.5px; font-weight:600;">(0 ราย)</span></div>
-          <div style="font-size:10.5px; color:#14532d; margin-top:2px;">S. suis 0 ราย (2 ปี) · Rabies 0 ราย (26 ปี)</div>
+          <div style="font-size:10.5px; color:#14532d; margin-top:2px;">คุม Zero Death ต่อเนื่อง 2 ปีซ้อน (ประเทศ 6.16%)</div>
         </div>
       </div>
 
-      <!-- LEGEND -->
       <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center; font-size:11.5px; color:#334155; margin-bottom:8px; padding:6px 10px; background:#f8fafc; border-radius:8px;">
-        <span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:12px;height:12px;background:#dc2626;border-radius:2px;display:inline-block;"></span><strong>S. suis พีคเทศกาล (≥3 ราย/สัปดาห์)</strong></span>
-        <span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:12px;height:12px;background:#0f766e;border-radius:2px;display:inline-block;"></span><strong>S. suis ประปราย (1–2 ราย)</strong></span>
-        <span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:12px;height:12px;background:#7c3aed;border-radius:2px;display:inline-block;"></span><strong>S. suis เชื่อมโยงซัพพลายเชนข้าม จว. (W44–45)</strong></span>
-        <span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:12px;height:12px;background:#f59e0b;border:1.2px dashed #92400e;border-radius:2px;display:inline-block;"></span><strong>สงสัย Rabies (R/O · Lab Negative)</strong></span>
+        <span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:12px;height:12px;background:#dc2626;border-radius:2px;display:inline-block;"></span><strong>พีคเทศกาล (≥3 ราย/สัปดาห์)</strong></span>
+        <span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:12px;height:12px;background:#0f766e;border-radius:2px;display:inline-block;"></span><strong>พบผู้ป่วยประปราย (1–2 ราย)</strong></span>
+        <span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:12px;height:12px;background:#7c3aed;border-radius:2px;display:inline-block;"></span><strong>ระลอกปลายปี + ซัพพลายเชนข้าม จว. (W44–45)</strong></span>
       </div>
 
-      <!-- SVG CHART -->
       <div style="width:100%; overflow-x:auto;">
         <svg viewBox="0 0 ${svgW} ${svgH}" style="width:100%; min-width:700px; height:auto; display:block;">
-          ${bandsSvg}
-          ${gridSvg}
-          ${barsSvg}
+          ${bands1}
+          ${grid1}
+          ${bars1}
           ${monthSvg}
-          <text x="14" y="${padT + plotH / 2}" text-anchor="middle" font-size="10" font-weight="700" fill="#475569" transform="rotate(-90 14 ${padT + plotH / 2})">จำนวนเหตุการณ์ (ราย)</text>
+          <text x="14" y="${padT + plotH / 2}" text-anchor="middle" font-size="10" font-weight="700" fill="#475569" transform="rotate(-90 14 ${padT + plotH / 2})">ผู้ป่วย S. suis (ราย)</text>
         </svg>
       </div>
 
-      <!-- TABLE 1: S. SUIS FESTIVAL CORRELATION -->
       <div style="margin-top:14px;">
-        <div style="font-size:13px; font-weight:800; color:#0f172a; margin-bottom:8px;">📅 1. ความเชื่อมโยงเคส S. suis (${totCases} ราย) กับปฏิทินงานบุญ/เทศกาล และปัจจัยนำเข้าข้ามจังหวัด</div>
+        <div style="font-size:13px; font-weight:800; color:#0f172a; margin-bottom:8px;">📅 ตารางวิเคราะห์ความเชื่อมโยง S. suis (${totCases} ราย) กับปฏิทินงานบุญ/เทศกาล และปัจจัยนำเข้าข้ามจังหวัด</div>
         <div style="overflow-x:auto;">
           <table class="tbl" style="width:100%;">
             <thead>
@@ -3083,18 +3107,62 @@ function renderSuisFestivalPanel(groupKey) {
           </table>
         </div>
       </div>
+    </div>
 
-      <!-- TABLE 2: SUSPECTED RABIES SIGNALS (2 CASES) -->
+    <!-- PANEL 2: SEPARATE R/O RABIES SURVEILLANCE & ANIMAL BITE CONTEXT -->
+    <div class="panel" style="border:1.5px solid #fcd34d; border-top:4px solid #d97706; background:#ffffff;">
+      <div class="sh" style="flex-wrap:wrap; gap:8px;">
+        <div>
+          <div class="st" style="color:#92400e;">🐶 2. กราฟเฝ้าระวังผู้ป่วยสงสัยโรคพิษสุนัขบ้า (R/O Rabies · 2 ราย) เทียบฐานการรายงานสัตว์กัดข่วน (W1–W52)</div>
+          <div style="font-size:12px; color:#64748b; margin-top:2px;">แยกแสดงสัญญาณผู้ป่วยสงสัยโรคพิษสุนัขบ้าทั้ง 2 ราย (ผล Lab ไม่พบเชื้อ / ปิดเหตุการณ์แล้ว) ร่วมกับพื้นหลังยอดสัมผัสสัตว์กัดข่วนในระบบ รง.506 (${FN(totBiteDDS)} ราย · PEP สะสมทุก รพ. 6,304 ราย ครอบคลุม 100%)</div>
+        </div>
+        <span style="background:#fef3c7;color:#92400e;border:1px solid #f59e0b;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;">🛡️ ยืนยันในคน 0 ราย · ปลอดโรค 26 ปีต่อเนื่อง</span>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(195px, 1fr)); gap:10px; margin:12px 0 14px 0;">
+        <div style="background:#fffbeb; border:1.5px dashed #f59e0b; border-radius:10px; padding:10px 14px;">
+          <div style="font-size:11px; color:#92400e; font-weight:700;">🐶 ผู้ป่วยสงสัย (R/O Rabies ปี 2569)</div>
+          <div style="font-size:21px; font-weight:800; color:#d97706; font-family:var(--mono); margin-top:2px;">2 <span style="font-size:11.5px; font-weight:600;">ราย (ผล Lab ลบทั้งหมด)</span></div>
+          <div style="font-size:10.5px; color:#78350f; margin-top:2px;">#1 รพ.ลำพูน (Q1) · #2 รพ.บ้านธิ → รพ.ลำพูน (W49)</div>
+        </div>
+        <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:10px; padding:10px 14px;">
+          <div style="font-size:11px; color:#166534; font-weight:700;">✅ สถานะพื้นที่ปลอดโรคพิษสุนัขบ้า</div>
+          <div style="font-size:21px; font-weight:800; color:#15803d; font-family:var(--mono); margin-top:2px;">0 <span style="font-size:11.5px; font-weight:600;">ราย (26 ปีในคน / 25 ปีในสัตว์)</span></div>
+          <div style="font-size:10.5px; color:#14532d; margin-top:2px;">คงสถานะ A-Free ครบ 8 อำเภอ จ.ลำพูน</div>
+        </div>
+        <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:10px 14px;">
+          <div style="font-size:11px; color:#334155; font-weight:700;">💉 ความครอบคลุมวัคซีน PEP สะสม</div>
+          <div style="font-size:21px; font-weight:800; color:#0f766e; font-family:var(--mono); margin-top:2px;">6,304 <span style="font-size:11.5px; font-weight:600;">ราย (100%)</span></div>
+          <div style="font-size:10.5px; color:#475569; margin-top:2px;">อัปเดตถึง W51 · ไม่มีผู้สัมผัสขาดวัคซีน</div>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:14px; align-items:center; font-size:11.5px; color:#334155; margin-bottom:8px; padding:6px 10px; background:#f8fafc; border-radius:8px;">
+        <span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:12px;height:12px;background:#f59e0b;border:1.5px dashed #92400e;border-radius:2px;display:inline-block;"></span><strong>R/O Rabies รายที่ระบุสัปดาห์ชัดเจน (W49 รพ.บ้านธิ)</strong></span>
+        <span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:12px;height:12px;background:rgba(245,158,11,0.18);border:1px dashed #d97706;border-radius:2px;display:inline-block;"></span><strong>ช่วงเวลา Q1 (W1–13) สำหรับ R/O Rabies #1 (รพ.ลำพูน ต.เวียงยอง)</strong></span>
+        <span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:12px;height:12px;background:rgba(148,163,184,0.4);border-radius:2px;display:inline-block;"></span><strong>พื้นหลัง: ยอดรายงานสัตว์กัดข่วนรายสัปดาห์ (รง.506)</strong></span>
+      </div>
+
+      <div style="width:100%; overflow-x:auto;">
+        <svg viewBox="0 0 ${svgW} ${svgH2}" style="width:100%; min-width:700px; height:auto; display:block;">
+          ${bands2}
+          ${grid2}
+          ${bars2}
+          ${monthSvg2}
+          <text x="14" y="${padT2 + plotH2 / 2}" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e" transform="rotate(-90 14 ${padT2 + plotH2 / 2})">เคส R/O Rabies (ราย)</text>
+        </svg>
+      </div>
+
       <div style="margin-top:14px;">
-        <div style="font-size:13px; font-weight:800; color:#92400e; margin-bottom:8px;">🐶 2. สัญญาณเฝ้าระวังผู้ป่วยสงสัยโรคพิษสุนัขบ้า (R/O Rabies · 2 ราย ในปี 2569 — ยืนยัน 0 ราย, ปิดเคสแล้ว)</div>
+        <div style="font-size:13px; font-weight:800; color:#92400e; margin-bottom:8px;">📋 ตารางรายละเอียดผู้ป่วยสงสัยโรคพิษสุนัขบ้า (R/O Rabies · 2 ราย ในปี 2569 — ปกปิด PII ตาม PDPA 100%)</div>
         <div style="overflow-x:auto;">
           <table class="tbl" style="width:100%;">
             <thead>
               <tr>
                 <th style="width:70px;">ลำดับ</th>
-                <th style="width:140px;">สัปดาห์ / วันที่</th>
+                <th style="width:165px;">สัปดาห์ / วันที่</th>
                 <th style="width:185px;">หน่วยบริการ</th>
-                <th style="width:175px;">แหล่งที่มา / มิติพื้นที่</th>
+                <th style="width:175px;">แหล่งที่มา / ปัจจัยเสี่ยง</th>
                 <th style="width:195px;">ผล Lab / สถานะ</th>
                 <th>รายละเอียดทางระบาดวิทยา (PDPA-Safe)</th>
               </tr>
@@ -3104,12 +3172,9 @@ function renderSuisFestivalPanel(groupKey) {
         </div>
       </div>
 
-      <!-- ONE HEALTH ACTION SYNTHESIS -->
-      <div style="margin-top:12px; background:#f8fafc; border-left:4px solid #dc2626; border-radius:8px; padding:12px 14px; font-size:12px; line-height:1.65; color:#1e293b;">
-        <strong>📌 ข้อค้นพบเชิงนโยบาย One Health (สสจ.ลำพูน × ปศุสัตว์ × อปท.):</strong><br>
-        • <strong>S. suis เชื่อมโยงงานบุญ (93.5%):</strong> กระจุกตัวใน 6 เทศกาลหลัก (พ.ค. สรงน้ำพระธาตุฯ และ ก.ค. เข้าพรรษา สูงสุด) ร่วมกับการนำเข้าผู้ป่วย/ซัพพลายเชนเลือดหมูสดข้ามจังหวัด → เปิดแคมเปญ "สุก สด สะอาด" ล่วงหน้า 2 สัปดาห์ก่อนทุกเทศกาล<br>
-        • <strong>Rabies Surveillance Sensitivity (R/O Rabies 2 ราย):</strong> การตรวจจับและส่งต่อเคสสงสัยพิษสุนัขบ้าทั้ง 2 ราย (รพ.ลำพูน และ รพ.บ้านธิ — โดยราย รพ.บ้านธิ เป็นเคสข้ามจังหวัดจาก จ.ลำปาง ส่งตรวจ Nested RT-PCR ครบ 3 ตัวอย่างได้ผล Negative ใน 24 ชม.) แสดงความไวของระบบ SAT/EBS ในการปกป้องสถานะ <strong>ปลอดโรคพิษสุนัขบ้าในคน 26 ปีต่อเนื่อง</strong><br>
-        <span style="font-size:10.5px; color:#64748b;">แหล่งข้อมูล: รง.506/DDS, Master Registry ไข้หูดับ สสจ.ลำพูน, Spot Report R/O Rabies รพ.บ้านธิ (30 พ.ย. 69) และรายงานผล สวส. กรมวิทยาศาสตร์การแพทย์ (3 ธ.ค. 69 · ปกปิด PII 100% ตาม PDPA)</span>
+      <div style="margin-top:12px; background:#fffbeb; border-left:4px solid #d97706; border-radius:8px; padding:10px 14px; font-size:12px; line-height:1.6; color:#1e293b;">
+        <strong>📌 นัยสำคัญของระบบเฝ้าระวัง (One Health Surveillance Sensitivity):</strong> การตรวจจับและรายงานเคสสงสัยโรคพิษสุนัขบ้าทั้ง 2 รายทันที (รวมถึงเคสส่งต่อข้ามจังหวัดจาก อ.งาว จ.ลำปาง ที่ รพ.บ้านธิ W49 ซึ่งส่งตรวจ Nested RT-PCR ครบ 3 ตัวอย่างและทราบผล Negative ภายใน 24 ชม.) สะท้อนความไวและความพร้อมของเครือข่าย SAT/JIT จ.ลำพูน ในการปกป้องสถานะปลอดโรคพิษสุนัขบ้าอย่างยั่งยืน<br>
+        <span style="font-size:10.5px; color:#64748b;">แหล่งข้อมูล: รง.506/DDS, Spot Report R/O Rabies รพ.บ้านธิ (30 พ.ย. 69) และรายงานผล สวส. กรมวิทยาศาสตร์การแพทย์ (3 ธ.ค. 69 · ปกปิด PII 100% ตาม PDPA)</span>
       </div>
     </div>
   `;
